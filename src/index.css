@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand-charcoal: #212121;
+  --color-brand-charcoal-light: #FFFFFF;
+  --color-brand-charcoal-medium: #F4F4F3;
+  --color-brand-charcoal-border: #EBEBE9;
+  
+  --color-brand-espresso: #2D2D2F;
+  --color-brand-espresso-dark: #1A1A1A;
+  
+  --color-brand-cream: #F9F9F8;
+  --color-brand-cream-dark: #EEEEEC;
+  --color-brand-cream-muted: #E5E5E3;
+  
+  --color-brand-beige: #ECECE9;
+  --color-brand-beige-dark: #D4D4CE;
+  
+  --color-brand-walnut: #5C5C5E;
+  --color-brand-walnut-light: #7E7E80;
+  
+  --color-brand-amber: #D4A359;
+  --color-brand-amber-light: #FEFAF2;
+  --color-brand-amber-dark: #C49B5B;
+  --color-brand-amber-soft: rgba(212, 163, 89, 0.05);
+  
+  --color-brand-terracotta: #D96B5C;
+  --color-brand-terracotta-light: #FDF6F4;
+  --color-brand-terracotta-dark: #C75D4E;
+  --color-brand-terracotta-soft: rgba(217, 107, 92, 0.05);
+  
+  --color-brand-green: #6B8E7D;
+  --color-brand-green-light: #F3F6F4;
+  --color-brand-green-dark: #5A7A68;
+  --color-brand-green-soft: rgba(107, 142, 125, 0.05);
+  
+  --color-brand-blue: #8A9AA5;
+  --color-brand-blue-light: #F3F6F7;
+  --color-brand-blue-dark: #7C8E9A;
+  --color-brand-blue-soft: rgba(138, 154, 165, 0.05);
+  
+  --font-sans: 'Sora', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Sora', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-cream text-[#525254] font-sans antialiased selection:bg-brand-beige selection:text-brand-espresso overflow-x-hidden;
+    background-color: #F9F9F8;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-brand-espresso-dark font-display tracking-normal font-semibold leading-snug;
+  }
+}
+
+/* Custom Premium Utilities (Notion / Linear Soft Aesthetic) */
+.glass-panel {
+  @apply bg-white border border-brand-charcoal-border rounded-2xl;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.015);
+}
+
+.glass-panel-hover {
+  @apply transition-all duration-300 hover:border-brand-beige-dark hover:-translate-y-0.5;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.015);
+}
+
+.glass-panel-hover:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.035);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-cream;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-cream-muted rounded-full hover:bg-brand-beige transition-colors;
+}
+
+/* Glowing ambient highlights (Softer & Lighter) */
+.amber-glow {
+  background: radial-gradient(circle at center, rgba(212, 163, 89, 0.02) 0%, rgba(212, 163, 89, 0) 70%);
+}
+
+.red-glow {
+  background: radial-gradient(circle at center, rgba(217, 107, 92, 0.02) 0%, rgba(217, 107, 92, 0) 70%);
+}
+
+.green-glow {
+  background: radial-gradient(circle at center, rgba(107, 142, 125, 0.02) 0%, rgba(107, 142, 125, 0) 70%);
+}
+
+.beige-glow {
+  background: radial-gradient(circle at center, rgba(230, 230, 225, 0.08) 0%, rgba(230, 230, 225, 0) 70%);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Custom Terminal Animation */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.terminal-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+/* Smooth radial lighting layout */
+.ambient-bg {
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(138, 154, 165, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(230, 230, 225, 0.05) 0%, transparent 40%),
+    #F9F9F8;
+}
+
+/* Interactive card shadow styles */
+.card-glow-orange {
+  box-shadow: 0 4px 20px rgba(212, 163, 89, 0.015);
+}
+
+.card-glow-red {
+  box-shadow: 0 4px 20px rgba(217, 107, 92, 0.02);
+}
+
+.card-glow-green {
+  box-shadow: 0 4px 20px rgba(107, 142, 125, 0.02);
+}
